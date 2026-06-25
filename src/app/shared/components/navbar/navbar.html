@@ -1,0 +1,82 @@
+<nav
+  class="bg-black border-b border-zinc-800"
+>
+  <div class="flex items-center justify-between px-4 py-4">
+    <a
+    routerLink="/"
+    class="text-red-500 text-2xl font-bold"
+    >
+    CINELIGHT
+    </a>
+
+    <button
+    class="md:hidden text-white text-2xl"
+    (click)="toggleMenu()"
+    >
+         ☰
+    </button>
+
+    <div class="hidden md:flex gap-8">
+
+        <a
+        routerLink="/"
+        routerLinkActive="!text-red-500"
+        [routerLinkActiveOptions]="{exact: true}"
+        class="text-zinc-300 hover:text-white transition-colors"
+        >
+        Discover
+        </a>
+
+        <a
+        routerLink="/search"
+        routerLinkActive="!text-red-500"
+        class="text-zinc-300 hover:text-white transition-colors"
+        >
+        Movies
+        </a>
+
+        <a
+        routerLink="/favorites"
+        routerLinkActive="!text-red-500"
+        class="text-zinc-300 hover:text-white transition-colors"
+        >
+        Favorites
+        </a>
+
+    </div>
+    <div
+    class="hidden md:flex w-10 h-10 rounded-full bg-red-500 items-center justify-center font-bold"
+    >
+    P
+    </div>
+  </div>
+  @if (menuOpen()) {
+    <div class="flex flex-col px-4 pb-4 md:hidden">
+
+      <a
+        routerLink="/"
+        routerLinkActive="!text-red-500"
+        class="text-zinc-300 hover:text-white transition-colors"
+        >
+        Discover
+        </a>
+
+        <a
+        routerLink="/search"
+        routerLinkActive="!text-red-500"
+        class="text-zinc-300 hover:text-white transition-colors"
+        >
+        Movies
+        </a>
+
+        <a
+        routerLink="/favorites"
+        routerLinkActive="!text-red-500"
+        class="text-zinc-300 hover:text-white transition-colors"
+        >
+        Favorites
+        </a>
+
+    </div>
+  }
+</nav>

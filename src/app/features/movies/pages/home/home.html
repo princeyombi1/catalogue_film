@@ -1,0 +1,82 @@
+<section
+  class="relative min-h-[500px] md:h-[600px] flex items-center justify-center"
+>
+    <img
+        src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee"
+        class="absolute inset-0 w-full h-full object-cover"
+    />
+    <div
+      class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/70 to-black"
+    ></div>
+  <div class="relative z-10 text-center">
+    <h1
+        class="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight"
+      >
+      Discover the
+      <span class="text-red-500">
+        extraordinary
+      </span>
+    </h1>
+    <p
+      class="mt-4 text-zinc-300 text-base md:text-lg max-w-2xl mx-auto"
+    >
+      Explore a universe of cinematic wonders
+    </p>
+    <app-search-bar></app-search-bar>
+  </div>
+</section>
+
+<section class="px-8 py-12">
+    <div class="flex items-center justify-between mb-6">
+        <h2 class="text-3xl font-bold">
+        Trending Now
+        </h2>
+        <button
+        class="text-red-500 hover:text-red-400"
+        >
+        See All
+        </button>
+    </div>
+    @if (moviesByCategory$ | async; as movieList) {
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              @for (movie of movieList; track movie.imdbID) {
+
+                <app-movie-card [movie]="movie"></app-movie-card>
+              }
+      </div>
+    }@else {
+        @if (movies$ | async; as movieList) {
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              @for (movie of movieList; track movie.imdbID) {
+
+                <app-movie-card [movie]="movie"></app-movie-card>
+              }
+          </div>
+      }
+    }
+</section>
+<section class="px-8 py-12">
+
+  <h2 class="text-3xl font-bold mb-8">
+    Explore Categories
+  </h2>
+
+  <div
+    class="grid grid-cols-2 md:grid-cols-3 gap-6"
+  >
+
+    @for(category of categories; track category){
+
+     <div class="h-32 bg-zinc-900 rounded-2xl border border-zinc-800 p-4 flex items-end 
+     font-bold text-lg hover:border-red-500 transition cursor-pointer bg-gradient-to-t 
+     from-black/80 to-transparent"
+     (click)="getMoviesBycategory(category )"
+     >
+        {{category | uppercase}}
+    </div>
+
+    }
+
+  </div>
+
+</section>

@@ -1,0 +1,77 @@
+@if(movie$ | async; as movie){
+
+<div class="max-w-7xl mx-auto px-6 py-12">
+
+  <div
+    class="
+      grid
+      md:grid-cols-[300px_1fr]
+      gap-10
+    "
+  >
+
+    <img
+      [src]="movie.Poster"
+      [alt]="movie.Title"
+      class="rounded-xl"
+    >
+
+    <div>
+
+      <h1
+        class="text-5xl font-bold mb-4"
+      >
+        {{ movie.Title }}
+      </h1>
+
+      <div
+        class="flex gap-4 text-zinc-400 mb-6"
+      >
+
+        <span>
+          {{ movie.Year }}
+        </span>
+
+        <span>
+          {{ movie.Runtime }}
+        </span>
+
+        <span>
+          ⭐ {{ movie.imdbRating }}
+        </span>
+
+      </div>
+
+      <p
+        class="leading-8 text-zinc-300"
+      >
+        {{ movie.Plot }}
+      </p>
+
+      <button
+        class="bg-zinc-800 mx-4 hover:bg-blue px-6 rounded-lg font-semibold cursor-pointer mt-14"
+        (click)="movieService.addFavorites(movie)"
+        >
+        Add to favorite
+      </button>
+      <button
+        class="bg-red-500 hover:bg-red-600 px-6 rounded-lg font-semibold cursor-pointer mt-14"
+        (click)="movieService.removeFavorite(movie.imdbID)"
+        >
+        Remove to favorite
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+}@else {
+
+  <div
+    class="text-center py-20"
+  >
+    Loading...
+  </div>
+}

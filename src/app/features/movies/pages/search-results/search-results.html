@@ -1,0 +1,51 @@
+<app-search-bar
+>
+</app-search-bar>
+
+
+@if (movieData$ | async; as movieList) {
+    <div class="py-14 px-4">
+        <h2 class="text-5xl font-bold pb-4">Search Results</h2>
+        <p>
+            Showing {{totalResults()}} results for "{{movieService.query()}}"
+        </p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 py-8 px-4">
+        @for (movie of movieList.movies; track movie.imdbID) {
+
+        <app-movie-card [movie]="movie"></app-movie-card>
+        }@empty {
+        <p class="col-span-full text-center text-zinc-500 py-12">No results found.</p>
+        }
+    </div>
+    <div class="flex justify-center gap-3 py-8">
+
+      <button
+        [disabled]="currentPage() === 1"
+        (click)="changePage(currentPage() -1)"
+        class="px-4 py-2 bg-zinc-800 rounded disabled:opacity-40"
+      >
+        Previous
+      </button>
+
+      @for (page of pages(); track page) {
+        <button
+          (click)="changePage(page)"
+          class="px-4 py-2 bg-zinc-800 rounded disabled:opacity-40"
+          [class.bg-red-500] = "page===currentPage()"
+          [class.bg-zinc-800] = "page !== currentPage()"
+        >
+          {{page}}
+        </button>
+      }
+      
+      <button
+        [disabled]="currentPage() === totalPage()"
+        (click)="changePage(currentPage() +1)"
+        class="px-4 py-2 bg-zinc-800 rounded disabled:opacity-40"
+      >
+        Next
+      </button>
+
+    </div>
+}

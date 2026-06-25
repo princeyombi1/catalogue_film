@@ -1,0 +1,21 @@
+<form
+  class="flex gap-3 pt-8 justify-center"
+  [formGroup]="form"
+  (ngSubmit)="submit()"
+>
+
+  <input
+    type="text"
+    placeholder="Search for movies..."
+    class="w-96 px-4 py-3 rounded-lg bg-zinc-800 border border-zinc-700 outline-none"
+    formControlName = "query"
+  />
+
+  <button
+    type="submit"
+    class="bg-red-500 hover:bg-red-600 px-6 rounded-lg font-semibold cursor-pointer"
+  >
+    Search
+  </button>
+
+</form>
